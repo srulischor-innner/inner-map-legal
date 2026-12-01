@@ -13,7 +13,8 @@ Deployed via **Cloudflare Pages** to https://my-inner-map.com.
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | The home page, built 1 Dec 2026 from the founder's design. Its footer links to the privacy policy, terms and support pages. Cloudflare also sends it, with status 200, for any address that has no page of its own. |
+| `index.html` | The home page, built 1 Dec 2026 from the founder's design. Its footer links to the privacy policy, terms and support pages. Cloudflare also sends it, with status 200, for any address that has no page of its own. No script; its fonts come from `fonts/`, never from Google. |
+| `fonts/` | The home page's two fonts, Cormorant Garamond (upright and italic) and DM Sans: Google Fonts' Latin files, copied 1 Dec 2026, each with its licence (SIL Open Font License) beside it. |
 | `privacy-policy.html` | Inner Map Privacy Policy |
 | `terms-of-service.html` | Inner Map Terms of Service |
 | `auth/email/index.html` | Magic-link sign-in landing — deep-links into the native app via `innermap://auth/email?token=…` |
