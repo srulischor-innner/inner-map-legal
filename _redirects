@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects.
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# my-inner-map.com/android forwards to the app on Google Play. The two
+# "Get it for Android" buttons on the home page use it. 302, not 301, so a
+# phone that has followed it once still asks again if the address changes.
+/android   https://play.google.com/store/apps/details?id=com.srulischor.innermap   302
+/android/  https://play.google.com/store/apps/details?id=com.srulischor.innermap   302

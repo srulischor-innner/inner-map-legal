@@ -13,13 +13,14 @@ Deployed via **Cloudflare Pages** to https://my-inner-map.com.
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | Landing page linking to legal documents |
+| `index.html` | The home page, built 1 Dec 2026 from the founder's design. Its footer links to the privacy policy, terms and support pages. Cloudflare also sends it, with status 200, for any address that has no page of its own. |
 | `privacy-policy.html` | Inner Map Privacy Policy |
 | `terms-of-service.html` | Inner Map Terms of Service |
 | `auth/email/index.html` | Magic-link sign-in landing — deep-links into the native app via `innermap://auth/email?token=…` |
 | `.well-known/apple-app-site-association` | iOS Universal Link declaration (paths `/auth/*` route to the app silently) |
 | `.well-known/assetlinks.json` | Android App Link declaration (same role on Android) |
 | `_headers` | Cloudflare Pages config — serves both `.well-known` files as `application/json` |
+| `_redirects` | Cloudflare Pages forwards: `my-inner-map.com/android` goes to the app on Google Play (302). The home page's two Android buttons use it. |
 | `support.html` | Support page — the App Store requires a reachable one |
 | `app.html` | The share link `my-inner-map.com/app`: sends an iPhone to the App Store and an Android phone to Google Play; anything else sees both links. It has a script, like the sign-in landing page. |
 | `code.html` | `my-inner-map.com/code`: how to use the code INNERMAP30. iPhone gets one button, which is Apple's offer-code link for the app; Android gets the three taps inside the app, with a drawing. Standalone, no script. Has to change the same day the code, the price or the free time does. |
