@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="policy-revision" content="2026-11-journal">
+<meta name="policy-revision" content="2026-12-openai">
 <title>Inner Map Privacy Policy</title>
 <style>
   :root { color-scheme: light; }
@@ -53,7 +53,7 @@
 
 <h1>Inner Map Privacy Policy</h1>
 <p class="meta"><strong>Effective Date:</strong> 27 November 2026<br>
-<strong>Last Updated:</strong> 27 November 2026</p>
+<strong>Last Updated:</strong> 1 December 2026</p>
 <p>What changed in this update: the setting that kept new journal entries private has been removed. Journal entries written in the current version of the app are stored on our servers and read by the AI. Entries saved as private in an earlier version stay on your phone and are never sent to us or to anyone else.</p>
 <hr>
 <h2>Five things we want you to know</h2>
@@ -61,7 +61,7 @@
 <ul>
   <li>Your inner work is yours to control. Your journal is read by the AI. What you write there is stored on our servers and given to the AI as context, so it can inform your conversations and suggest things for your map. Nothing is added to your map unless you approve it. If you saved entries as private in an earlier version of the app, those stay encrypted on your phone, and we cannot read them.</li>
   <li>We don't sell your data, run ads, or share with marketers. Not now, not ever. This isn't a policy we'll quietly change later — it's the reason we built Inner Map.</li>
-  <li>The AI providers we use don't train on your conversations. Anthropic (for chat) and OpenAI (for transcription, spoken audio, and the app's memory) process your data to power those features and then don't retain it. We don't use your data to train any model either.</li>
+  <li>The AI providers we use don't train on your conversations. Anthropic (for chat) and OpenAI (for transcription, spoken audio, the app's memory, and pictures of parts) process your data to power those features. They may keep it for a short time, up to 30 days, to monitor for abuse; the details are below. We don't use your data to train any model either.</li>
   <li>You can export your data, or delete your account, at any time. Deletion is real — not soft-deleted, actually deleted from our servers and your device.</li>
   <li>Inner Map is a reflection tool, not therapy or medical care. If you're in crisis, please reach out: 988 (US), Samaritans 116 123 (UK), or findahelpline.com (international).</li>
 </ul>
@@ -185,11 +185,13 @@
   <li>Data is processed transiently to fulfill the API request and is not retained by Anthropic beyond standard operational retention windows (typically up to 30 days for abuse monitoring, per Anthropic's data policy).</li>
   <li>Anthropic does not share your data with other Anthropic customers.</li>
 </ul>
-<h3>OpenAI (for transcription, spoken audio, and memory)</h3>
-<p>We use OpenAI for three things: transcribing your voice notes into text, generating spoken audio (such as the "hear this spoken" feature), and creating the embeddings that power the app's memory. Embeddings are numeric representations of text that let the app find and recall relevant past context; to build them, the text of your chat messages, the AI's replies, session summaries, and your journal entries is sent to OpenAI's embeddings API. (Entries saved as private in an earlier version of the app are never sent.) Files you share, and the text read from them, are never sent to OpenAI. Per OpenAI's API terms for paid tiers:</p>
+<h3>OpenAI (for transcription, spoken audio, memory, and pictures)</h3>
+<p>We use OpenAI for four things: transcribing your voice notes into text, generating spoken audio (such as the "hear this spoken" feature), creating the embeddings that power the app's memory, and making a picture of a part when you ask for one. Embeddings are numeric representations of text that let the app find and recall relevant past context; to build them, the text of your chat messages, the AI's replies, session summaries, and your journal entries is sent to OpenAI's embeddings API. (Entries saved as private in an earlier version of the app are never sent.) Files you share, and the text read from them, are never sent to OpenAI.</p>
+<p>If you make a picture of a part, the description you type is sent to OpenAI to check it and create the image. If you ask for a change, your note and the picture are sent too. We do not send your name, email address or account number with them. If you keep the picture, it is stored with your map, along with the description and notes you typed, and it is exported or deleted with the rest of your data. A picture you don't keep is discarded. If you report a picture, the picture and what you typed are emailed to us through our email provider.</p>
+<p>Per OpenAI's API terms for paid tiers:</p>
 <ul>
   <li>Customer data is not used to train OpenAI's models.</li>
-  <li>Audio and text are processed transiently to fulfill the request and are not retained by OpenAI beyond the API call.</li>
+  <li>OpenAI does not keep the audio of your voice notes after transcribing it. The text sent for spoken audio and for the app's memory may be kept by OpenAI for up to 30 days to monitor for abuse (longer if the law requires it or OpenAI needs it to prevent harm), and is then deleted. The same applies to what is sent for a picture: the description, your change notes, and a picture sent back for a change.</li>
 </ul>
 <h3>Voice conversation providers</h3>
 <p>The live voice feature (Map Voice) turns your speech into text and speaks a reply back. To do this, the audio of what you say is sent to a speech-to-text provider (Cartesia), and the text of the reply is sent to a text-to-speech provider (ElevenLabs) to generate the audio you hear. ElevenLabs also voices the “Hear what Self would say” message in a part’s folder; if it is unavailable, that audio is generated by OpenAI instead. Chat replies you have read aloud are voiced by OpenAI. Voice notes recorded outside the live voice feature are transcribed by OpenAI, not Cartesia.</p>
@@ -248,12 +250,13 @@
   <li>A working copy of your conversations and journal entries, held alongside the numeric representations the app uses to find relevant past material</li>
   <li>Your journal entries</li>
   <li>Your inner-experience map data (parts, wounds, patterns), the history of the belief you've been building, and any readings written for you</li>
+  <li>Any picture of a part you chose to keep, with the description and notes you typed for it</li>
   <li>Your safety-check records</li>
   <li>A record of any sign-in that landed on a different account than the one this device was using, so that a stranded account can still be identified</li>
   <li>Usage counters</li>
 </ul>
 <p>All server-side data is stored on Railway's managed PostgreSQL. Railway encrypts it at rest, and all communication between your device and our servers uses TLS (HTTPS/WSS) encryption in transit.</p>
-<h3>Transient processing (third parties, not retained)</h3>
+<h3>Transient processing (third parties)</h3>
 <ul>
   <li>AI replies are generated via Anthropic and OpenAI APIs as described in "How we use AI" above. Your data passes through these providers transiently for the purpose of generating responses and is not retained by them beyond their standard operational windows.</li>
 </ul>
