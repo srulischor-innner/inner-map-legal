@@ -13,3 +13,12 @@
 
 /.well-known/assetlinks.json
   Content-Type: application/json
+
+# my-inner-map.com/code (the promo code page) stays reachable for people who
+# have the link, but search engines are told not to list it (founder, 2 Dec
+# 2026). Nothing on the site links to it.
+/code
+  X-Robots-Tag: noindex, nofollow
+
+/code.html
+  X-Robots-Tag: noindex, nofollow
