@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The idea behind Inner Map</title>
+<meta name="description" content="Inner Map is an AI built to do one thing: understand how you work inside.">
+<link rel="canonical" href="https://my-inner-map.com/about">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://my-inner-map.com/about">
+<meta property="og:title" content="The idea behind Inner Map">
+<meta property="og:description" content="Inner Map is an AI built to do one thing: understand how you work inside.">
+<meta property="og:image" content="https://my-inner-map.com/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The idea behind Inner Map">
+<meta name="twitter:description" content="Inner Map is an AI built to do one thing: understand how you work inside.">
+<meta name="twitter:image" content="https://my-inner-map.com/share.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* The page at /about, from the founder's design (About, 2 Dec 2026). The
+   markup below is the design's own, inline styles and words untouched. This
+   sheet adds the self-hosted fonts (the same files as the home page) and
+   the rules that reflow it for a phone. */
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light}
+html{background:#171820;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}
+a{color:#8A5E24}a:hover{color:#6B4517}
+
+@media (max-width:700px){
+  .a-hdr{padding:14px 20px !important}
+  .a-hero{padding:40px 20px 56px !important}
+  .a-h1{font-size:44px !important}
+  .a-art{padding:48px 20px 32px !important;gap:44px !important}
+  .a-h2{font-size:32px !important}
+  .a-p{font-size:18px !important}
+  .a-big{font-size:27px !important}
+  .a-card{padding:24px !important}
+  .a-end{padding:32px 20px 72px !important}
+  .a-close{font-size:31px !important}
+  .btns a{flex:1 1 auto;text-align:center}
+  .ftr-in{padding:36px 20px !important}
+}
+@media (max-width:374px){
+  .a-h1{font-size:38px !important}
+}
+</style>
+</head>
+<body>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #2A2622; background: #F7F4EE">
+
+<header style="background: #171820; color: #ECE6DD">
+<div class="a-hdr" style="max-width: 1120px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #ECE6DD">
+<svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 7 L7 23 L27 23 Z" fill="none" stroke="#6A6470" stroke-width="1.5"/><circle cx="17" cy="7" r="5" fill="#171820" stroke="#EE6560" stroke-width="2"/><circle cx="7" cy="23" r="5" fill="#171820" stroke="#93C6EE" stroke-width="2"/><circle cx="27" cy="23" r="5" fill="#171820" stroke="#F2CB7A" stroke-width="2"/></svg>
+<span style="font-size: 17px; font-weight: 500; letter-spacing: 5px">INNER MAP</span>
+</a>
+<nav aria-label="Site" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<a href="/" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Home</a>
+<a href="/app" style="color: #171820; background: #E8B87A; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 24px">Get the app</a>
+</nav>
+</div>
+</header>
+
+<section style="background: #171820; color: #ECE6DD">
+<div class="a-hero" style="max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 3px; color: #E8B87A">THE IDEA BEHIND INNER MAP</p>
+<h1 class="a-h1" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 60px; line-height: 1.06; color: #F7F1E6">Why a map, <span style="font-style: italic; color: #E8B87A">and why an AI.</span></h1>
+<p class="a-p" style="margin: 0; font-size: 20px; line-height: 1.55; color: #D8D1C6">Inner Map is an AI built to do one thing: understand how you work inside.</p>
+</div>
+</section>
+
+<article class="a-art" style="max-width: 760px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 56px">
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="a-h2" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 38px; line-height: 1.15; color: #2A2622">Most struggles are one pattern</h2>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">Most of us treat our struggles as separate problems: the overworking, the shutting down, the same argument again. Usually they're one pattern showing up in different places.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">Underneath it there's an old hurt. There's a part of you that pushes hard to prove that hurt wrong, and a part that gives up to protect you from feeling it again. Around them are the habits that guard it all.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">Inner Map is a picture of that pattern. Not a map of your triggers. A map of you.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="a-h2" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 38px; line-height: 1.15; color: #2A2622">How the map gets made</h2>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">You talk about whatever is going on, typing or by voice. Inner Map asks the kind of questions that take you beneath the surface, to what's really driving a feeling or a reaction. It notices what keeps repeating in what you tell it.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">When something sounds like it belongs on your map, it offers it in your own words. Nothing is added unless you say yes.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">It starts as a sketch after one conversation. Over weeks it becomes a map. When there's enough on it, Inner Map writes you a reading: a letter about how your pieces fit together.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="a-h2" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 38px; line-height: 1.15; color: #2A2622">What the map is for</h2>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">A map matters most when you're caught in something. Because Inner Map knows your map, it can show you which part of you is talking, why it sees things the way it does, what it's protecting, and what it needs.</p>
+<p class="a-big" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: 32px; line-height: 1.25; color: #8A5E24">So you can stop fighting yourself and start understanding yourself.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">And once you understand a part of you, you can finally be there for it, and give it what it's been needing all along.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">It's like a parent who finally understands why their child melts down every night at bedtime. The meltdown doesn't disappear. But the anger does, because now you know what he's afraid of and what he needs.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="a-h2" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 38px; line-height: 1.15; color: #2A2622">What makes it different</h2>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">A journal holds what you wrote. A general AI chatbot answers what you asked, and then starts over. Apps built around parts usually help you get to know them one at a time.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">Inner Map does something else. It draws how your parts fit together into one picture. It keeps that picture from one conversation to the next, so it knows you better each time. And it writes you a reading of the whole thing, in your own words.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">As far as we know, nothing else does this.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="a-h2" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 38px; line-height: 1.15; color: #2A2622">Why an AI</h2>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">A whole map is a lot for any person to hold in mind at once, however skilled they are. For an AI, it's what it does best. It never gets tired, never gets thrown by what you say, and never forgets what's on your map.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">It's there at two in the morning, when the thing is happening. And you don't have to manage its reaction, so you can say what you've never said out loud.</p>
+<p class="a-p" style="margin: 0; font-size: 19px; line-height: 1.7; color: #4F4942">People are right to be careful with AI, too. It can flatter you, wander into places it shouldn't, and act like a person when it isn't one. Inner Map is built to avoid all three. It doesn't tell you what you want to hear, it doesn't diagnose or hand out advice, and it never pretends to be human.</p>
+</section>
+
+<section class="a-card" style="background: #FFFFFF; border: 1px solid #E4DDD2; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; color: #2A2622">What it isn't</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F4942">Inner Map is a place for self-reflection. It isn't therapy or professional care, and it isn't a crisis service. The deepest work usually happens with a real person there.</p>
+</section>
+
+</article>
+
+<section style="background: #F7F4EE">
+<div class="a-end" style="max-width: 760px; margin: 0 auto; padding: 40px 24px 96px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<p class="a-close" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.2; color: #2A2622">A way to see the whole of yourself, understand what you see, <span style="font-style: italic; color: #8A5E24">and learn to be there for every part of it.</span></p>
+<p style="margin: 0; font-size: 18px; color: #4F4942">Your first map is free.</p>
+<div class="btns" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+<a href="https://apps.apple.com/app/id6766533934" style="color: #F7F1E6; background: #171820; text-decoration: none; font-size: 16px; font-weight: 600; padding: 15px 26px; border-radius: 28px">Download for iPhone</a>
+<a href="/android" style="color: #171820; border: 1.5px solid #171820; text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 26px; border-radius: 28px">Get it for Android</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #171820; color: #B5AEA4">
+<div class="ftr-in" style="max-width: 1120px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<span style="font-size: 15px; letter-spacing: 4px; color: #ECE6DD">INNER MAP</span>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 26px">
+<a href="/" style="color: #D8D1C6; font-size: 15px; padding: 10px 0">Home</a>
+<a href="/privacy-policy" style="color: #D8D1C6; font-size: 15px; padding: 10px 0">Privacy</a>
+<a href="/terms-of-service" style="color: #D8D1C6; font-size: 15px; padding: 10px 0">Terms</a>
+<a href="/support" style="color: #D8D1C6; font-size: 15px; padding: 10px 0">Support</a>
+</nav>
+<span style="font-size: 14px">© 2026 Innermap LLC</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

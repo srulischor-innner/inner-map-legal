@@ -25,7 +25,8 @@ Deployed via **Cloudflare Pages** to https://my-inner-map.com.
 | `_redirects` | Cloudflare Pages forwards: `my-inner-map.com/android` goes to the app on Google Play (302). The home page's two Android buttons use it. |
 | `support.html` | Support page — the App Store requires a reachable one |
 | `app.html` | The share link `my-inner-map.com/app`: sends an iPhone to the App Store and an Android phone to Google Play; anything else sees both links. It has a script, like the sign-in landing page. |
-| `code.html` | `my-inner-map.com/code`: how to use the code INNERMAP30. iPhone gets one button, which is Apple's offer-code link for the app; Android gets the three taps inside the app, with a drawing. Standalone, no script. Has to change the same day the code, the price or the free time does. |
+| `about.html` | `my-inner-map.com/about`: the idea behind Inner Map, from the founder's design (2 Dec 2026). Linked from the home page ("Read the idea behind it") and both footers. Standalone, no script, same self-hosted fonts as the home page. |
+| `code.html` | `my-inner-map.com/code`: how to use the promo code. iPhone gets one button, which is Apple's offer-code link for the app; Android gets the three taps inside the app, with a drawing. Standalone, no script. Has to change the same day the code, the price or the free time does. |
 
 The legal-document HTML files as authored here are standalone — no external
 CSS, JavaScript, fonts, or other dependencies.
