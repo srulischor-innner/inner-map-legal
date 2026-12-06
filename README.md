@@ -26,6 +26,8 @@ Deployed via **Cloudflare Pages** to https://my-inner-map.com.
 | `support.html` | Support page — the App Store requires a reachable one |
 | `app.html` | The share link `my-inner-map.com/app`: sends an iPhone to the App Store and an Android phone to Google Play; anything else sees both links. It has a script, like the sign-in landing page. |
 | `about.html` | `my-inner-map.com/about`: the idea behind Inner Map, from the founder's design (2 Dec 2026). Linked from the home page ("Read the idea behind it") and both footers. Standalone, no script, same self-hosted fonts as the home page. |
+| `robots.txt` | Lets every search engine read the whole site and points it at the sitemap (6 Dec 2026). Before it existed, `/robots.txt` got the home page. No `Disallow` for `/code`: blocking it here would stop search engines from reading its noindex. |
+| `sitemap.xml` | The pages search engines should list: home, `/about`, `/privacy-policy`, `/terms-of-service`, `/support`, `/delete-account`. Left out on purpose: `/code` (noindex, founder 2 Dec 2026), `/app` (share link that forwards phones to the stores), `/auth/email/` (sign-in), `/android` (redirect). Add a new public page here when one is made, and update a page's `lastmod` when its words change. |
 | `code.html` | `my-inner-map.com/code`: how to use the promo code. iPhone gets one button, which is Apple's offer-code link for the app; Android gets the three taps inside the app, with a drawing. Standalone, no script. Has to change the same day the code, the price or the free time does. |
 
 The legal-document HTML files as authored here are standalone — no external
