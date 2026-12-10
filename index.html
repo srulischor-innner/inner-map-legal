@@ -48,7 +48,8 @@ summary{cursor:pointer}
   .hdr-in{display:grid !important;grid-template-columns:1fr auto;padding:14px 20px !important;gap:6px 12px !important}
   .hdr-right{display:contents !important}
   .brand{justify-self:start}
-  .hdr-links{grid-column:1 / -1;grid-row:2;justify-content:space-between;gap:0 8px !important}
+  .hdr-links{grid-column:1 / -1;grid-row:2;display:grid !important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 8px !important}
+  .about-who{flex-direction:column;align-items:flex-start !important;gap:14px !important}
   .hdr-links a{padding:12px 0 !important}
   .hero-in{padding:32px 20px 64px !important;gap:48px !important}
   .hero-title{font-size:48px !important}
@@ -91,7 +92,9 @@ summary{cursor:pointer}
 <nav class="hdr-links" aria-label="Page sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
 <a href="#why" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Why AI</a>
 <a href="#how" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">How it works</a>
+<a href="/demo" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Demo</a>
 <a href="#who" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Who it's for</a>
+<a href="#about" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">About</a>
 <a href="#faq" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Questions</a>
 </nav>
 <a href="/app" style="color: #171820; background: #E8B87A; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 24px">Get the app</a>
@@ -110,6 +113,7 @@ summary{cursor:pointer}
 <a href="/android" style="color: #F7F1E6; border: 1.5px solid #E8B87A; text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 26px; border-radius: 28px">Get it for Android</a>
 </div>
 <p style="margin: 0; font-size: 16px; color: #D8D1C6">Your first map is free. After that, try it free for 7 days.</p>
+<a href="/demo" style="align-self: flex-start; color: #E8B87A; font-size: 17px; font-weight: 600; padding: 6px 0">See what it looks like</a>
 </div>
 
 <div class="phone" role="img" aria-label="The Inner Map app showing a map: a wound at the top, the Skeptic and the Fixer below, with managers, firefighters, Self and You between them" style="flex: 0 0 auto; width: 296px; height: 560px; box-sizing: border-box; margin: 0 auto; border-radius: 44px; border: 3px solid #3A3640; background: #0B0B10; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); padding: 34px 17px 0; position: relative">
@@ -285,6 +289,24 @@ summary{cursor:pointer}
 </div>
 </section>
 
+<section id="about" style="background: #F7F4EE">
+<!-- About (the founder's text of 9 Dec 2026, word for word, cut by script from his file). His name, his credential
+     and his photo appear here only, at his request. The last line is the home page's own crisis sentence (its FAQ). -->
+<div class="sec-in" style="max-width: 760px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 44px; color: #2A2622">About Inner Map</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F4942">Inner Map is a self-reflection app. It grew out of one idea: most of us fight ourselves without knowing what we are fighting. The part of you that pushes and the part that gives up look like opposites. Both are protecting the same thing underneath.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F4942">The app helps you see that for yourself. You talk, it asks questions, and what you recognise goes onto your map in your own words. Nothing goes on your map unless you say it fits.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F4942">Your first conversation builds a starter map, a rough sketch of how you work inside. It is free. The more you use it, the fuller the map becomes.</p>
+<div class="about-who" style="display: flex; align-items: center; gap: 20px; margin-top: 22px">
+<img src="/yisroel-schor.jpg" alt="Yisroel Schor" width="104" height="104" style="flex: 0 0 auto; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; display: block">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; color: #2A2622">Who made it</h3>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F4942">Inner Map was created by Yisroel Schor, LMHC. It grew out of a map he has drawn with people for years, one person at a time. He built the app so that anyone can draw their own.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F4942">Inner Map is a self-reflection tool. It is not a substitute for professional care.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F4942">Inner Map is made by Innermap LLC.</p>
+<p style="margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: #6B645B">Inner Map isn't a crisis service. If you might hurt yourself or you're in danger, call or text 988 in the US, or your local emergency number.</p>
+</div>
+</section>
 <section style="background: #FFFFFF; border-bottom: 1px solid #E4DDD2">
 <div class="sec-in-short" style="max-width: 1120px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px">
 <div class="card" style="box-sizing: border-box; background: #F7F4EE; border: 1px solid #E4DDD2; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px">

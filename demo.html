@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inner Map: See what it looks like</title>
+<meta name="description" content="Tap through the Inner Map app's screens, with a made-up example. Your map is built from your own words.">
+<link rel="canonical" href="https://my-inner-map.com/demo">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://my-inner-map.com/demo">
+<meta property="og:title" content="Inner Map: See what it looks like">
+<meta property="og:image" content="https://my-inner-map.com/share.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* /demo: the app's screens, with one made-up person (the test person S6 of 9 Dec 2026; the founder's brief of the same
+   day). Nothing on this page is sent anywhere and nothing is stored: no form, no place to type, no script but the one
+   below, which only changes what is drawn. The words in the screens are the app's own (its code, version 1.9.0) and
+   the made-up person's. Colours are the app's: constants/theme.ts and components/map/InnerMapCanvas.tsx. */
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light}
+html{background:#171820;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#F7F4EE;color:#2A2622}
+a{color:#8A5E24}
+button{font:inherit}
+@media (max-width:700px){
+  .hdr-in{display:grid !important;grid-template-columns:1fr auto;padding:14px 20px !important;gap:6px 12px !important}
+  .hdr-right{display:contents !important}
+  .brand{justify-self:start}
+  .hdr-links{grid-column:1 / -1;grid-row:2;display:grid !important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 8px !important}
+  .hdr-links a{padding:10px 0 !important}
+}
+@media (max-width:374px){.hdr-links a{font-size:14px !important}}
+
+.demo-in{max-width:760px;margin:0 auto;padding:40px 16px 72px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.demo-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:44px;line-height:1.1;text-align:center;color:#2A2622}
+.demo-note{margin:0;font-size:17px;line-height:1.55;text-align:center;color:#4F4942;max-width:520px}
+.step-head{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:74px;text-align:center}
+.step-kicker{margin:0;font-size:13px;font-weight:600;letter-spacing:2.5px;color:#8A5E24}
+.step-line{margin:0;font-size:16px;line-height:1.5;color:#4F4942;max-width:420px}
+.look{display:flex;gap:6px}
+.look button{border:1px solid #D9CFBF;background:#FFF;color:#6B645B;border-radius:16px;padding:6px 14px;font-size:13px;cursor:pointer}
+.look button[aria-pressed="true"]{background:#2A2622;color:#F7F1E6;border-color:#2A2622}
+.nav{display:flex;align-items:center;gap:14px}
+.nav button{border:1.5px solid #2A2622;background:transparent;color:#2A2622;border-radius:24px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;min-width:96px}
+.nav button.next{background:#2A2622;color:#F7F1E6}
+.nav button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:7px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#D9CFBF}
+.dots span.on{background:#8A5E24}
+.to-app{display:inline-block;color:#171820;background:#E8B87A;text-decoration:none;font-size:16px;font-weight:600;padding:15px 26px;border-radius:28px}
+
+/* ---- the phone ---------------------------------------------------------------------------- */
+.phone{width:min(360px,calc(100vw - 32px));height:680px;max-height:calc(100svh - 150px);min-height:540px;box-sizing:border-box;border:9px solid #111114;border-radius:42px;overflow:hidden;position:relative;box-shadow:0 18px 50px rgba(23,24,32,.22)}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;overflow:hidden}
+.app.dark{--bg:#0a0a0f;--card:#14131a;--amber:#E6B47A;--amberLine:#E6B47A;--cream:#F0EDE8;--dim:#BFB8AB;--faint:#888070;--border:rgba(255,255,255,.08);--chatCardBg:rgba(230,180,122,.06);--chatCardLine:rgba(230,180,122,.35);--btnBg:rgba(230,180,122,.08);--btnLine:rgba(230,180,122,.45);--userBubble:#221d15;--userLine:rgba(230,180,122,.3);--aiBubble:#121116;--aiLine:rgba(230,180,122,.18);--sheet:#121118;--scrim:rgba(0,0,0,.55);--divider:rgba(240,237,232,.08)}
+.app.light{--bg:#F7F4EE;--card:#FFFFFF;--amber:#8A5E24;--amberLine:#C9974F;--cream:#2A2622;--dim:#6B645B;--faint:#746C62;--border:rgba(42,38,34,.12);--chatCardBg:#FFFFFF;--chatCardLine:rgba(201,151,79,.5);--btnBg:rgba(201,151,79,.10);--btnLine:rgba(201,151,79,.6);--userBubble:#F1E7D6;--userLine:rgba(201,151,79,.45);--aiBubble:#FFFFFF;--aiLine:rgba(42,38,34,.12);--sheet:#FFFFFF;--scrim:rgba(42,38,34,.35);--divider:rgba(42,38,34,.1)}
+.status{height:26px;flex:0 0 auto}
+.burger{height:30px;padding-left:18px;color:var(--amber);font-size:21px;line-height:28px;flex:0 0 auto}
+.tabs{display:flex;justify-content:space-around;border-bottom:1px solid var(--border);padding:4px 4px 0;flex:0 0 auto}
+.tabs span{font-size:10.5px;letter-spacing:1.1px;color:var(--faint);padding-bottom:7px}
+.tabs span.on{color:var(--amber);border-bottom:2px solid var(--amberLine)}
+.scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.maplede{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:12.5px;color:var(--faint);text-align:center;padding:6px 12px 0;margin:0}
+.map{display:block;width:100%;height:auto}
+.map .hit{cursor:pointer}
+.wp{text-align:center;padding:4px 0 18px}
+.wp .k{font-size:10.5px;letter-spacing:2.2px;font-weight:600;color:var(--amber)}
+.wp .l{font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:var(--dim);margin-top:4px}
+.hint{font-size:12px;color:var(--faint);text-align:center;margin:0 0 6px}
+
+/* the folder: components/map/PartFolderModal.tsx */
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:16%;background:var(--sheet);border-top-left-radius:20px;border-top-right-radius:20px;border-top:1px solid var(--border);display:flex;flex-direction:column}
+.handle{width:40px;height:4px;border-radius:2px;background:var(--faint);opacity:.5;margin:9px auto 2px;flex:0 0 auto}
+.sheet-top{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 18px 0;flex:0 0 auto}
+.f-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.3px}
+.x{background:none;border:0;color:var(--faint);font-size:20px;line-height:1;padding:6px;cursor:pointer}
+.sheet-body{overflow-y:auto;padding:0 18px 26px;flex:1 1 auto}
+.f-sub{font-size:11px;font-weight:600;letter-spacing:2px;margin:2px 0 8px;opacity:.9}
+.f-desc{color:var(--dim);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;line-height:24px;margin:0 0 10px}
+.s-label{color:var(--amber);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin:16px 0 6px}
+.s-value{color:var(--cream);font-size:15px;line-height:22px;margin:0}
+.s-div{height:1px;background:var(--divider);margin-top:12px}
+.deeper{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid var(--divider);margin-top:18px;padding:14px 0 4px;color:var(--amber);font-size:10px;font-weight:600;letter-spacing:2px;cursor:pointer}
+.prot{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:14px}
+.prot-name{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;margin:0}
+.mid{margin-top:20px;padding-top:14px;border-top:1px solid var(--divider)}
+.mid-sub{color:var(--dim);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:13px;line-height:19px;margin:0 0 10px}
+.mid-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0}
+.mid-label{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:17px;color:var(--cream)}
+.mid-x{color:var(--faint);font-size:13px}
+
+/* the chat and its card: components/m2/M2Cards.tsx */
+.bub{max-width:82%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:20px;margin:8px 12px;white-space:pre-line}
+.bub.u{margin-left:auto;background:var(--userBubble);border:1px solid var(--userLine)}
+.bub.a{background:var(--aiBubble);border:1px solid var(--aiLine)}
+.card{border:1px solid var(--chatCardLine);background:var(--chatCardBg);border-radius:14px;padding:14px;margin:6px 12px 14px}
+.kicker{font-size:10.5px;font-weight:600;letter-spacing:1.2px;color:var(--amber);margin:0 0 6px}
+.c-title{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;line-height:23px;color:var(--cream);margin:0}
+.c-title.dim{color:var(--faint)}
+.c-cat{font-size:12px;color:var(--faint);margin:4px 0 0}
+.c-fl{font-size:11.5px;color:var(--faint);letter-spacing:.3px;margin:8px 0 0}
+.c-fv{font-size:14px;color:var(--dim);line-height:20px;margin:1px 0 0}
+.c-src{font-size:13px;color:var(--dim);line-height:19px;margin:8px 0 0}
+.c-note{font-size:13px;color:var(--dim);line-height:19px;margin:8px 0 0}
+.c-dest{font-size:13px;color:var(--cream);line-height:19px;margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px}
+.pill{padding:9px 16px;border-radius:999px;border:1px solid var(--btnLine);background:var(--btnBg);color:var(--amber);font-size:12px;font-weight:600;letter-spacing:.8px;cursor:pointer}
+.tbtn{background:none;border:0;padding:6px 0;color:var(--amber);font-size:12px;font-weight:600;letter-spacing:.8px}
+.tbtn.dimb{color:var(--faint);cursor:pointer}
+.done{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--dim)}
+.inbar{flex:0 0 auto;padding:10px 12px 16px;display:flex;gap:9px;align-items:center;border-top:1px solid var(--border);background:var(--bg)}
+.inbar .c{width:40px;height:40px;border-radius:50%;border:1px solid var(--chatCardLine);display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:20px;flex:0 0 auto}
+.inbar .f{flex:1;height:40px;border-radius:20px;border:1px solid var(--border);color:var(--faint);font-size:14px;display:flex;align-items:center;padding:0 14px}
+.mhdr{display:flex;align-items:center;gap:10px;padding:2px 16px 10px;flex:0 0 auto}
+.mhdr .b{color:var(--amber);font-size:22px}
+.mhdr .t{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:22px;color:var(--cream)}
+.inbox{border:1px solid var(--border);background:var(--card);border-radius:14px;padding:14px;margin:4px 12px 14px}
+.inbox-lede{font-size:14px;line-height:21px;color:var(--cream);margin:0 0 8px}
+.inbox-item{padding-top:12px;border-top:1px solid var(--divider)}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+.end-line{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:32px;line-height:1.15;color:var(--cream)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:700px){.demo-in{padding:22px 16px 56px;gap:12px}.demo-title{font-size:34px}.demo-note{font-size:15.5px}.step-head{min-height:0}.step-line{font-size:15px}}
+@media (max-width:374px){.demo-title{font-size:30px}.phone{height:600px}}
+</style>
+</head>
+<body>
+<header style="background: #171820; color: #ECE6DD">
+<div class="hdr-in" style="max-width: 1120px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a class="brand" href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #ECE6DD">
+<svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 7 L7 23 L27 23 Z" fill="none" stroke="#6A6470" stroke-width="1.5"/><circle cx="17" cy="7" r="5" fill="#171820" stroke="#EE6560" stroke-width="2"/><circle cx="7" cy="23" r="5" fill="#171820" stroke="#93C6EE" stroke-width="2"/><circle cx="27" cy="23" r="5" fill="#171820" stroke="#F2CB7A" stroke-width="2"/></svg>
+<span style="font-size: 17px; font-weight: 500; letter-spacing: 5px">INNER MAP</span>
+</a>
+<div class="hdr-right" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<nav class="hdr-links" aria-label="Page sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<a href="/#why" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Why AI</a>
+<a href="/#how" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">How it works</a>
+<a href="/demo" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Demo</a>
+<a href="/#who" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Who it's for</a>
+<a href="/#about" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">About</a>
+<a href="/#faq" style="color: #D8D1C6; text-decoration: none; font-size: 15px; padding: 12px 0">Questions</a>
+</nav>
+<a href="/app" style="color: #171820; background: #E8B87A; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 24px">Get the app</a>
+</div>
+</div>
+</header>
+<main>
+<section class="demo-in" aria-labelledby="demo-title">
+<h1 id="demo-title" class="demo-title">See what it looks like</h1>
+<p class="demo-note">This is a made-up example. Your map is built from your own words.</p>
+<div class="step-head" aria-live="polite"><p class="step-kicker" id="stepKicker"></p><p class="step-line" id="stepLine"></p></div>
+<div class="phone"><div class="app dark" id="app"></div></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="nav"><button type="button" id="back">Back</button><button type="button" class="next" id="next">Next</button></div>
+<div class="look" role="group" aria-label="Dark or light"><button type="button" data-look="dark" aria-pressed="true">Dark</button><button type="button" data-look="light" aria-pressed="false">Light</button></div>
+</section>
+</main>
+<script>
+// Only what is drawn changes. Nothing is sent, nothing is stored.
+(function () {
+  "use strict";
+  // ---- the steps: the founder's list (brief of 9 Dec 2026); the lines under each are the app's own words or the site's --
+  var STEPS = [
+    { kicker: "THE MAP", line: "Tap any part to see what's in it." },
+    { kicker: "A PART'S FOLDER", line: "Everything in here came from what you said, and it fills in the more you talk." },
+    { kicker: "A CARD, OFFERED", line: "Nothing goes on your map unless you say it fits." },
+    { kicker: "WHERE YOU LIVE", line: "The everyday compromise between pushing and giving up, and the way you go round between them." },
+    { kicker: "MESSAGES", line: "After a conversation, anything that might belong on your map waits for you here." },
+    { kicker: "", line: "" }
+  ];
+  // ---- the app's folders (components/map/PartFolderModal.tsx, META) and the made-up person's words (S6) -------------
+  var DARK = { wound: "#E05050", fixer: "#E6B47A", skeptic: "#86BDDC", self: "#C1AAD8", you: "#8A7AAA", managers: "#9DCCB3", firefighters: "#EF8C30" };
+  var LIGHT = { wound: "#A3332D", fixer: "#80600F", skeptic: "#2B6294", self: "#5A4490", you: "#5B4D85", managers: "#2C6A4E", firefighters: "#8E5216" };
+  var YOU_DESC = ["You are the one all of this arrives at: the everyday you that takes it all in, finds ways to feel okay, and built the life you have.",
+    "You don't choose which part speaks up; the system does that. What you choose is where you stand when it does. That's what changes: instead of being run by whichever part is loudest, you stand on ground of your own, what you believe, separate from what your parts believe, and lead from there.",
+    "You and Self are not the same thing. You is the one who receives and chooses; Self is what there is to receive from, always there underneath. It can be touched at any moment, and the more you stand there, the more of it gets lived."];
+  var FOLDERS = {
+    wound: { title: "The Wound", desc: ["The belief the hurt formed, early, that the rest of the map is arranged around. It's experienced as fact, not as a belief."],
+      rows: [["The Belief", "I'm not actually good at anything, just getting by"], ["The Feeling Layer", "A little sinking “oh”"]],
+      deeper: [["What Triggers It", "A lukewarm reaction to something I'm excited about"], ["Worldview", "Maybe I'm just kidding myself"]] },
+    fixer: { title: "The Fixer", desc: ["The part that tries to prove the wound wrong through drive, achievement, performance. It has been fighting for you your whole life. It protects the wound itself."],
+      rows: [["The Pattern", "A new idea brings a few days of feeling I can do anything, staying up sketching and telling everyone"], ["How It Shows Up", "“I can do anything”"], ["What It Needs", "Wanting others to light up too, something that tells me it's as good as it feels to me"]],
+      deeper: [["Where It Lives", "Lit up, a little buzzy"]] },
+    skeptic: { title: "The Skeptic", desc: ["The part that stopped believing the pushing would work. It protects the wound itself, by making sure it's never put to the test; underneath, it won't settle for a version of you that isn't real. Its logic deserves respect."],
+      rows: [["The Pattern", "After a lukewarm reaction to a new idea, everything goes flat by the next morning and the file stays closed"], ["Its Evidence", "“why bother”"]],
+      deeper: [["How It Shows Up", "Looking at the file and feeling nothing, then closing it"]] },
+    self: { title: "Self", sub: "Uncovered, not built", desc: ["The center of the system. No agenda, no fear. Genuine curiosity, warmth, presence."], rows: [], deeper: [] },
+    you: { title: "You", sub: "The one who receives, and chooses", desc: YOU_DESC, rows: [], deeper: [], mid: true },
+    managers: { title: "Managers", sub: "Your proactive protectors", desc: ["Managers protect you from the wound. They work hard every day to keep it from being activated. Perfectionism, people-pleasing, achievement, hypervigilance."], rows: [], deeper: [] },
+    firefighters: { title: "Firefighters", sub: "Your reactive protectors", desc: ["Firefighters protect you from the wound once it's been touched: distraction, rage, numbness, obsessive thinking. Not the enemy; doing the only job they know."], rows: [], deeper: [], prot: true }
+  };
+  var FF_ROW = { name: "Laughing it off", rows: [["Strategy", "Laugh it off and change the subject"], ["What It's Managing", "Feeling the 'of course' a lot more"]],
+    deeper: [["When It Fires", "Right after the drop and the thought 'yeah, of course, it's not that good'"], ["Where It Lives", "A quick drop in my stomach"]] };
+  var MID = { label: "WHERE YOU LIVE", sub: "The truce you've made between the two sides: what you're good at, what you're known for, what keeps things quiet. It's where most of life happens.", item: "Quiet days, side projects unseen" };
+
+  var S = { step: 0, look: "dark", folder: null, deeper: {}, ffAdded: false, ffLeft: false, msgAdded: false, msgLeft: false };
+  var app = document.getElementById("app");
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var col = function (k) { return (S.look === "dark" ? DARK : LIGHT)[k]; };
+
+  // ---- the map: utils/mapLayout.ts at 340 x 400; the light map's fills from InnerMapCanvas.tsx -------------------------
+  var LIGHT_FILL = { wound: "#F6E4DF", fixer: "#F8EFD6", skeptic: "#E3EEF7", self: "#EEE8F6", you: "#EEE8F6", managers: "#E5F0E9", firefighters: "#F8EAD9" };
+  var LIGHT_STROKE = { wound: "#C8453F", fixer: "#D4A63A", skeptic: "#4A8CC4", self: "#8A72C4", you: "#8A72C4", managers: "#4E9C7A", firefighters: "#D08A3A" };
+  var DARK_STROKE = { wound: "#FF5555", fixer: "#F0C070", skeptic: "#90C8E8", self: "#D4B8E8", you: "#A090C0", managers: "#A8DCC0", firefighters: "#F0A050" };
+  function mapSvg() {
+    var W = 340, H = 400, cx = W / 2, dark = S.look === "dark";
+    var N = { wound: [cx, H * .15, 50, "WOUND"], fixer: [W - 70, H * .78, 43, "FIXER"], skeptic: [70, H * .78, 43, "SKEPTIC"], self: [cx, H * .55, 33, "SELF"],
+      managers: [58, H * .44, 48, "MANAGERS", true], firefighters: [W - 58, H * .44, 48, "FIREFIGHTERS", true] };
+    var s = '<svg class="map" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A map with the Wound at the top, the Skeptic and the Fixer below, Managers and Firefighters at the sides, Self in the middle and You at the bottom">';
+    s += '<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#2A2622" flood-opacity=".13"/></filter></defs>';
+    var w = N.wound, f = N.fixer, k = N.skeptic;
+    s += '<path d="M' + w[0] + ' ' + w[1] + ' L' + f[0] + ' ' + f[1] + ' L' + k[0] + ' ' + k[1] + ' Z" fill="none" stroke="' + (dark ? "rgba(230,180,122,.45)" : "rgba(138,94,36,.35)") + '" stroke-width="1.3"/>';
+    var fx = dark ? 'filter="url(#glow)"' : 'filter="url(#shadow)"';
+    Object.keys(N).forEach(function (key) {
+      var n = N[key], stroke = dark ? DARK_STROKE[key] : LIGHT_STROKE[key], fill = dark ? DARK_STROKE[key] + "16" : LIGHT_FILL[key], lab = dark ? DARK_STROKE[key] : LIGHT[key];
+      s += '<circle cx="' + n[0] + '" cy="' + n[1] + '" r="' + n[2] + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (n[4] ? 2.8 : 2.5) + '"' + (n[4] ? ' stroke-dasharray="7 5"' : "") + ' ' + fx + '/>';
+      s += '<text x="' + n[0] + '" y="' + (n[1] + 4.5) + '" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="' + (n[3].length > 9 ? 10.5 : 13) + '" letter-spacing="2" fill="' + lab + '">' + n[3] + '</text>';
+      if (key === "firefighters" && S.ffAdded) {
+        var bx = n[0] + n[2] * .72, by = n[1] - n[2] * .72;
+        s += '<circle cx="' + bx + '" cy="' + by + '" r="10" fill="' + (dark ? "#0a0a0f" : "#FFFFFF") + '" stroke="' + stroke + '" stroke-width="1.5"/><text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="' + lab + '">1</text>';
+      }
+      s += '<circle class="hit" data-part="' + key + '" cx="' + n[0] + '" cy="' + n[1] + '" r="' + (n[2] + 6) + '" fill="transparent"><title>' + FOLDERS[key].title + '</title></circle>';
+    });
+    var y = [cx, H * .86], yc = dark ? DARK_STROKE.you : LIGHT_STROKE.you;
+    s += '<rect x="' + (y[0] - 14) + '" y="' + (y[1] - 14) + '" width="28" height="28" transform="rotate(45 ' + y[0] + ' ' + y[1] + ')" fill="' + (dark ? DARK_STROKE.you + "16" : LIGHT_FILL.you) + '" stroke="' + yc + '" stroke-width="2.3" ' + fx + '/>';
+    s += '<text x="' + y[0] + '" y="' + (y[1] + 37) + '" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13" letter-spacing="2" fill="' + (dark ? DARK_STROKE.you : LIGHT.you) + '">YOU</text>';
+    s += '<circle class="hit" data-part="you" cx="' + y[0] + '" cy="' + (y[1] + 10) + '" r="34" fill="transparent"><title>You</title></circle>';
+    return s + '</svg>';
+  }
+  function top(tab) {
+    return '<div class="status"></div><div class="burger" aria-hidden="true">&#9776;</div><div class="tabs" aria-hidden="true">' +
+      ["CHAT", "MAP", "JOURNAL", "JOURNEY", "GUIDE"].map(function (t) { return '<span class="' + (t === tab ? "on" : "") + '">' + t + '</span>'; }).join("") + '</div>';
+  }
+  function rows(list) { return list.map(function (r) { return '<p class="s-label">' + esc(r[0]) + '</p><p class="s-value">' + esc(r[1]) + '</p><div class="s-div"></div>'; }).join(""); }
+  function folderHtml(key) {
+    var F = FOLDERS[key], c = col(key), h = "";
+    h += '<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-label="' + esc(F.title) + '"><div class="handle"></div>';
+    h += '<div class="sheet-top"><h2 class="f-title" style="color:' + c + '">' + esc(F.title) + '</h2><button type="button" class="x" data-close="1" aria-label="Close">✕</button></div><div class="sheet-body" id="sheetBody">';
+    if (F.sub) h += '<p class="f-sub" style="color:' + c + '">' + esc(F.sub) + '</p>';
+    h += F.desc.map(function (d) { return '<p class="f-desc">' + esc(d) + '</p>'; }).join("");
+    var rowsList = F.rows.slice(), deeper = F.deeper.slice();
+    if (key === "fixer" && S.msgAdded) rowsList.splice(1, 0, ["What sets it off", "A new idea"]);
+    h += rows(rowsList);
+    if (F.prot && S.ffAdded) {
+      h += '<div class="prot"><p class="prot-name" style="color:' + c + '">' + esc(FF_ROW.name) + '</p>' + rows(FF_ROW.rows);
+      deeper = FF_ROW.deeper;
+    }
+    if (deeper.length) {
+      var open = !!S.deeper[key];
+      h += '<button type="button" class="deeper" data-deeper="' + key + '" aria-expanded="' + open + '"><span>GO DEEPER</span><span aria-hidden="true">' + (open ? "⌃" : "⌄") + '</span></button>';
+      if (open) h += rows(deeper);
+    }
+    if (F.prot && S.ffAdded) h += '</div>';
+    if (F.mid) h += '<div class="mid" id="mid"><p class="s-label">' + MID.label + '</p><p class="mid-sub">' + esc(MID.sub) + '</p><div class="mid-item"><span class="mid-label">' + esc(MID.item) + '</span><span class="mid-x" aria-hidden="true">✕</span></div></div>';
+    return h + '</div></div>';
+  }
+  function mapScreen() {
+    return top("MAP") + '<div class="scroll"><p class="maplede">Built from what you\'ve recognised in conversation. Not a measurement of you.</p>' + mapSvg() +
+      '<div class="wp"><div class="k">THE WHOLE PICTURE</div><div class="l">Your map has moved since this was written.</div></div></div>' + (S.folder ? folderHtml(S.folder) : "");
+  }
+  // ---- the card under the chat's offer (S6, its fifth card) ---------------------------------------------------------
+  var FF_CARD = [["what it does", "Laugh it off and change the subject"], ["when it steps in", "Right after the drop and the thought 'yeah, of course, it's not that good'"], ["what sets it off", "A lukewarm reaction like 'huh, cool'"], ["what it keeps in check", "Feeling the 'of course' a lot more"], ["where you feel it", "A quick drop in my stomach"], ["an example", "Friend said 'huh, cool' about the app idea, I laughed and changed the subject"]];
+  function cardHtml() {
+    if (S.ffAdded || S.ffLeft) return '<div class="card"><p class="c-title dim">Laughing it off</p><div class="done"><span aria-hidden="true">' + (S.ffAdded ? "✓" : "✕") + '</span>' + (S.ffAdded ? "Added to your map." : "Left off your map.") + '</div></div>';
+    return '<div class="card" aria-label="Offered for your map"><p class="kicker">FOR YOUR MAP</p><p class="c-title">Laughing it off</p><p class="c-cat">Laughing it off · one way you cope</p>' +
+      FF_CARD.map(function (r) { return '<p class="c-fl">' + esc(r[0]) + '</p><p class="c-fv">' + esc(r[1]) + '</p>'; }).join("") +
+      '<p class="c-dest">Goes on your map under Firefighters.</p><div class="acts"><button type="button" class="pill" data-act="ff-add">ADD TO YOUR MAP</button><span class="tbtn" aria-hidden="true">EDIT</span><button type="button" class="tbtn dimb" data-act="ff-left">Not now</button></div></div>';
+  }
+  function chatScreen() {
+    return top("CHAT") + '<div class="scroll" id="chatScroll">' +
+      '<div class="bub u">Probably I\'d have just stood there feeling a bit exposed, and maybe asked him what he actually thought. Or I\'d have felt that "of course" a lot more, which is why I laughed, I guess.</div>' +
+      '<div class="bub a">So the laugh comes in fast to stop that "of course" from landing any harder, and the other option, staying exposed and asking him what he really thought, never gets a chance.\n\nThat quick laugh and change of subject seems to rush in the moment the feeling breaks through, so you don\'t have to feel the "not actually good at anything" sinking all the way in. Your map calls that a firefighter. It\'s on the card below if it fits, and it\'ll get sharper as we go.</div>' +
+      cardHtml() + '</div><div class="inbar" aria-hidden="true"><div class="c">+</div><div class="f">Share what feels true…</div><div class="c"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="1" width="6" height="10" rx="3"/><path d="M2 8.5a6 6 0 0 0 12 0M8 14.5V17"/></svg></div></div>';
+  }
+  // ---- Messages: one suggestion from the same made-up conversation --------------------------------------------------
+  function messagesScreen() {
+    var item = (S.msgAdded || S.msgLeft)
+      ? '<p class="c-title dim">A new idea</p><div class="done"><span aria-hidden="true">' + (S.msgAdded ? "✓" : "✕") + '</span>' + (S.msgAdded ? "Added to your map." : "Left off your map.") + '</div>'
+      : '<p class="c-title">A new idea</p><p class="c-cat">one way you handle it · what sets it off</p><p class="c-src">You said: “I get a new idea and for a few days it\'s "I can do anything"”</p><p class="c-note">It isn’t on your map until you add it.</p><p class="c-dest">Adds to The Fixer, as what sets it off.</p>' +
+        '<div class="acts"><button type="button" class="pill" data-act="msg-add">ADD TO YOUR MAP</button><span class="tbtn" aria-hidden="true">EDIT</span><button type="button" class="tbtn dimb" data-act="msg-left">Not now</button></div>';
+    return '<div class="status"></div><div class="mhdr"><span class="b" aria-hidden="true">‹</span><span class="t">Messages</span></div><div class="scroll"><div class="inbox"><p class="kicker">FROM A CONVERSATION · Dec 9</p><p class="inbox-lede">Things from a conversation that might belong on your map. Nothing goes on it unless you add it:</p><div class="inbox-item">' + item + '</div></div></div>';
+  }
+  function endScreen() {
+    return '<div class="status"></div><div class="end"><p class="end-line">Build your own starter map. It\'s free.</p><a class="to-app" href="/app" target="_top">Get the app</a></div>';
+  }
+  // ---- drawing --------------------------------------------------------------------------------------------------------
+  function draw() {
+    var st = S.step;
+    app.className = "app " + S.look;
+    app.innerHTML = st === 2 ? chatScreen() : st === 4 ? messagesScreen() : st === 5 ? endScreen() : mapScreen();
+    document.getElementById("stepKicker").textContent = STEPS[st].kicker;
+    document.getElementById("stepLine").textContent = STEPS[st].line;
+    document.getElementById("back").disabled = st === 0;
+    document.getElementById("next").disabled = st === STEPS.length - 1;
+    document.getElementById("dots").innerHTML = STEPS.map(function (_, i) { return '<span class="' + (i === st ? "on" : "") + '"></span>'; }).join("");
+    if (st === 3 && S.folder === "you") { var m = document.getElementById("mid"), b = document.getElementById("sheetBody"); if (m && b) b.scrollTop = m.offsetTop - 12; }
+  }
+  function go(step) {
+    S.step = Math.max(0, Math.min(STEPS.length - 1, step));
+    S.folder = S.step === 1 ? "fixer" : S.step === 3 ? "you" : null;
+    draw();
+  }
+  app.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-part],[data-close],[data-deeper],[data-act]") : null;
+    if (!t) return;
+    if (t.getAttribute("data-part")) { S.folder = t.getAttribute("data-part"); draw(); return; }
+    if (t.getAttribute("data-close")) { S.folder = null; draw(); return; }
+    if (t.getAttribute("data-deeper")) { var k = t.getAttribute("data-deeper"); S.deeper[k] = !S.deeper[k]; var keep = document.getElementById("sheetBody").scrollTop; draw(); var nb = document.getElementById("sheetBody"); if (nb) nb.scrollTop = keep; return; }
+    var a = t.getAttribute("data-act");
+    if (a === "ff-add") S.ffAdded = true; else if (a === "ff-left") S.ffLeft = true; else if (a === "msg-add") S.msgAdded = true; else if (a === "msg-left") S.msgLeft = true;
+    draw();
+  });
+  document.getElementById("back").addEventListener("click", function () { go(S.step - 1); });
+  document.getElementById("next").addEventListener("click", function () { go(S.step + 1); });
+  Array.prototype.forEach.call(document.querySelectorAll(".look button"), function (b) {
+    b.addEventListener("click", function () {
+      S.look = b.getAttribute("data-look");
+      Array.prototype.forEach.call(document.querySelectorAll(".look button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      draw();
+    });
+  });
+  // a sideways swipe on the phone moves between screens
+  var sx = null, sy = null;
+  app.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+  app.addEventListener("touchend", function (e) {
+    if (sx == null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(S.step + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  go(0);
+})();
+</script>
+</body>
+</html>
