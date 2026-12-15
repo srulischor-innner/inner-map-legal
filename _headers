@@ -27,3 +27,35 @@
 # Nothing on the site links to them; search engines are told not to list them.
 /m/*
   X-Robots-Tag: noindex
+
+# >>> tracking links (made by make-links.js; do not edit by hand)
+# The short links people are sent to (links.json). Search engines are told not to list them.
+/yt
+  X-Robots-Tag: noindex
+/yt.html
+  X-Robots-Tag: noindex
+/ig
+  X-Robots-Tag: noindex
+/ig.html
+  X-Robots-Tag: noindex
+/tt
+  X-Robots-Tag: noindex
+/tt.html
+  X-Robots-Tag: noindex
+/ad
+  X-Robots-Tag: noindex
+/ad.html
+  X-Robots-Tag: noindex
+/wa
+  X-Robots-Tag: noindex
+/wa.html
+  X-Robots-Tag: noindex
+/mag
+  X-Robots-Tag: noindex
+/mag.html
+  X-Robots-Tag: noindex
+/links.json
+  X-Robots-Tag: noindex
+/make-links.js
+  X-Robots-Tag: noindex
+# <<< tracking links

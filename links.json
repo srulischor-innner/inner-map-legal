@@ -1,0 +1,8 @@
+[
+  { "name": "yt",  "source": "youtube",   "what": "YouTube" },
+  { "name": "ig",  "source": "instagram", "what": "Instagram" },
+  { "name": "tt",  "source": "tiktok",    "what": "TikTok (for later)" },
+  { "name": "ad",  "source": "ads",       "what": "Paid ads" },
+  { "name": "wa",  "source": "whatsapp",  "what": "WhatsApp and therapist chats" },
+  { "name": "mag", "source": "magazine",  "what": "The Where What When magazine ad" }
+]
