@@ -14,12 +14,21 @@
   // The share link (my-inner-map.com/app): an iPhone or iPad goes to the App
   // Store, an Android phone to Google Play. Anything else stays on this page
   // and sees both.
+  // One tap is counted first, the same way as the short links (make-links.js):
+  // the name "app" and the device type only, sent without waiting, with no
+  // cookie and nothing about the person. The store addresses are unchanged.
   (function () {
     var APPLE = "https://apps.apple.com/app/id6766533934";
     var GOOGLE = "https://play.google.com/store/apps/details?id=com.srulischor.innermap";
+    var CLICK = "https://inner-map-production.up.railway.app/api/link-click";
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var android = /Android/i.test(ua);
+    try {
+      var body = JSON.stringify({ link: "app", device: ios ? "iphone" : android ? "android" : "other" });
+      var sent = navigator.sendBeacon && navigator.sendBeacon(CLICK, new Blob([body], { type: "text/plain" }));
+      if (!sent && window.fetch) fetch(CLICK, { method: "POST", mode: "no-cors", keepalive: true, credentials: "omit", headers: { "content-type": "text/plain" }, body: body });
+    } catch (e) {}
     if (ios) window.location.replace(APPLE);
     else if (android) window.location.replace(GOOGLE);
   })();

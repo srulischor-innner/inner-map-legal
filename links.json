@@ -4,5 +4,8 @@
   { "name": "tt",  "source": "tiktok",    "what": "TikTok (for later)" },
   { "name": "ad",  "source": "ads",       "what": "Paid ads" },
   { "name": "wa",  "source": "whatsapp",  "what": "WhatsApp and therapist chats" },
-  { "name": "mag", "source": "magazine",  "what": "The Where What When magazine ad" }
+  { "name": "mag", "source": "magazine",  "what": "The Where What When magazine ad" },
+  { "name": "yisroel", "source": "instagram", "what": "Yisroel's own Instagram" },
+  { "name": "schor", "source": "youtube",   "what": "Yisroel's own YouTube" },
+  { "name": "free", "source": "instagram", "what": "The Try it free story" }
 ]
