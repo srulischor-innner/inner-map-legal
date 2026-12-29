@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why you react the way you do: four taps | Inner Map</title>
+<meta name="description" content="Four taps, no sign-up. Pick what gets to you most and see the two sides of you that take over, and what they might both be guarding.">
+<link rel="canonical" href="https://my-inner-map.com/quiz">
+<meta name="theme-color" content="#171820">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://my-inner-map.com/quiz">
+<meta property="og:title" content="Why you react the way you do">
+<meta property="og:description" content="Four taps, no sign-up. See the two sides of you that take over, and what they might both be guarding.">
+<meta property="og:image" content="https://my-inner-map.com/share-quiz.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why you react the way you do">
+<meta name="twitter:description" content="Four taps, no sign-up. See the two sides of you that take over, and what they might both be guarding.">
+<meta name="twitter:image" content="https://my-inner-map.com/share-quiz.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* my-inner-map.com/quiz (Yisroel, 29 Dec 2026: "add it to the website"). Standalone like the site's other pages: the
+   look is the home page's, the fonts are the site's own. The words live in STORY at the bottom of the page: every
+   question is written for the answer before it. */
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/dm-sans-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#171820;--ink:#F7F1E6;--soft:#D8D1C6;--dim:#B5AEA4;--card:#1F2029;--line:#4B4856;--gold:#E8B87A;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2:focus{outline:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;text-decoration:none;color:#ECE6DD;font-size:15px;font-weight:500;letter-spacing:4px}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid #8C8790;transition:background-color .4s,border-color .4s}
+.dots i.on{background:var(--gold);border-color:var(--gold)}
+
+/* the sketch: the same places as on the app's map */
+.map{position:relative;width:100%;max-width:400px;aspect-ratio:36/24.6;margin:2px auto 0}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map line{stroke:#4B4856;stroke-width:1.5;stroke-dasharray:4 6;transition:stroke .6s}
+.map line.on{stroke:#8A8494;stroke-dasharray:none}
+.n{position:absolute;width:33%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;text-align:center;padding:4%;border:2px dashed #5B5866;background:var(--bg);color:var(--dim);font-size:clamp(12px,3.5vw,14.5px);line-height:1.2;transition:border-color .6s,background-color .6s,box-shadow .6s,color .6s}
+#wound{left:50%;top:25%}#pull{left:16.5%;top:73%}#push{left:83.5%;top:73%}
+.n.next{animation:wait 2.2s ease-in-out infinite}
+#push.next{border-color:#F2CB7A;color:#F5D898}#pull.next{border-color:#93C6EE;color:#B5D8F3}#wound.next{border-color:#EE6560;color:#F3A5A1}
+@keyframes wait{50%{box-shadow:0 0 0 7px rgba(232,184,122,.10)}}
+.n.on{border-style:solid;font-weight:500;color:#FFF9EF;animation:land .6s ease-out}
+#push.on{border-color:#F2CB7A;background:#2A2416;box-shadow:0 0 26px rgba(242,203,122,.28)}
+#pull.on{border-color:#93C6EE;background:#18222C;box-shadow:0 0 26px rgba(147,198,238,.28)}
+#wound.on{border-color:#EE6560;background:#2A1416;box-shadow:0 0 28px rgba(238,101,96,.42)}
+@keyframes land{from{transform:translate(-50%,-50%) scale(.84)}60%{transform:translate(-50%,-50%) scale(1.05)}to{transform:translate(-50%,-50%) scale(1)}}
+#you{position:absolute;left:50%;top:78%;width:9.5%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border:2px dashed #5B5866;background:var(--bg);border-radius:4px;transition:border-color .6s,background-color .6s,box-shadow .6s}
+#you.on{border:2px solid #B4A8D6;background:#241F30;box-shadow:0 0 20px rgba(180,168,214,.35)}
+#youl{position:absolute;left:50%;top:91%;transform:translateX(-50%);font:600 12px/1 var(--serif);letter-spacing:2.5px;color:var(--dim)}
+
+/* question 1: the title beside a small finished sketch */
+#stage.first{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:14px;align-items:center;margin:8px 0 22px}
+h1{font-size:clamp(35px,9.4vw,46px)}
+#lead{margin:10px 0 0;color:var(--soft)}
+.first .map{margin:0}
+.first .n{border:2px solid;animation:none;font-size:0;box-shadow:none}
+.first #push{border-color:#F2CB7A;background:#2A2416}.first #pull{border-color:#93C6EE;background:#18222C}
+.first #wound{border-color:#EE6560;background:#2A1416;box-shadow:0 0 18px rgba(238,101,96,.4)}
+.first #you{border:1.5px solid #B4A8D6;background:#241F30;border-radius:2px}.first #youl{display:none}
+.first .map line{stroke:#6A6470;stroke-dasharray:none;stroke-width:3.5}
+
+#q{padding-bottom:8px}
+#q.in{animation:rise .4s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.now{margin:12px 0 5px;font:italic 500 clamp(21px,5.6vw,24px)/1.22 var(--serif);color:var(--gold);text-wrap:pretty}
+#q h2{font-size:clamp(26px,6.9vw,31px);margin:0 0 14px}
+.opts{display:grid;gap:9px}
+.opts button{min-height:54px;padding:12px 18px;text-align:start;border:1.5px solid var(--line);border-radius:16px;background:var(--card);line-height:1.3;transition:border-color .2s,background-color .2s}
+@media (hover:hover){.opts button:hover,.fits button:hover{border-color:var(--gold);background:#272631}}
+.opts button:active,.fits button:active{border-color:var(--gold);background:#2D2A2C}
+.text{margin-top:12px;min-height:44px;padding:0 2px;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+
+/* the ending */
+.told{margin-top:16px;color:var(--soft);font-size:18px;line-height:1.6}
+.told p{margin:0 0 15px}
+.told h2{color:var(--ink)}
+.told .key{margin:2px 0 17px;font:500 clamp(25px,6.6vw,29px)/1.2 var(--serif);color:var(--ink);text-wrap:pretty}
+.fits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fits button{min-height:54px;padding:8px 6px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);font-weight:500;line-height:1.2}
+.fits button[aria-pressed=true]{border-color:var(--gold);background:#3A3022}
+.app{margin-top:20px;color:var(--soft)}
+.app p{margin:0 0 14px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px}
+.go a{flex:1 1 200px;display:grid;place-items:center;min-height:56px;padding:12px 22px;border-radius:28px;text-align:center;text-decoration:none;font-weight:600;background:var(--gold);color:#171820;border:1.5px solid var(--gold)}
+.go a+a{background:none;color:var(--ink)}
+.small{font-size:15.5px;color:var(--dim)}
+footer{margin-top:34px;border-top:1px solid #34323C;color:var(--dim);font-size:14.5px}
+footer .wrap{padding-top:18px;padding-bottom:34px}
+footer p{margin:0 0 9px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft)}
+@media (max-width:339px){#stage.first{grid-template-columns:minmax(0,1fr) 96px}.fits{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/" aria-label="Inner Map, home page"><svg width="32" height="28" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 7 L7 23 L27 23 Z" fill="none" stroke="#6A6470" stroke-width="1.5"/><circle cx="17" cy="7" r="5" fill="#171820" stroke="#EE6560" stroke-width="2"/><circle cx="7" cy="23" r="5" fill="#171820" stroke="#93C6EE" stroke-width="2"/><circle cx="27" cy="23" r="5" fill="#171820" stroke="#F2CB7A" stroke-width="2"/></svg>INNER MAP</a>
+<span class="dots" id="dots" role="img" aria-label="Question 1 of 4"><i class="on"></i><i></i><i></i><i></i></span>
+</div></header>
+<main class="wrap">
+<div id="stage" class="first">
+<div id="top">
+<h1>Why you react the way you do</h1>
+<p id="lead">Four taps, about a minute. No sign-up.</p>
+</div>
+<div class="map" id="map" role="img" aria-label="A small sketch: a sore spot at the top, two sides below it, and you in the middle">
+<svg viewBox="0 0 360 246" aria-hidden="true"><line id="l1" x1="180" y1="62" x2="60" y2="180"/><line id="l2" x1="180" y1="62" x2="300" y2="180"/><line id="l3" x1="60" y1="180" x2="300" y2="180"/></svg>
+<div class="n" id="wound"></div><div class="n" id="pull"></div><div class="n" id="push"></div><div id="you"></div><span id="youl">YOU</span>
+</div>
+</div>
+<section id="q">
+<h2 tabindex="-1">Which of these gets to you the most?</h2>
+<div class="opts">
+<button type="button">Someone I love goes quiet on me</button>
+<button type="button">Someone makes a small comment about something I did</button>
+<button type="button">Everybody needs me at the same time</button>
+<button type="button">I said I would, and then I didn’t</button>
+<button type="button">Walking into a room full of people</button>
+</div>
+</section>
+<noscript><p>This page needs JavaScript to show the next question.</p></noscript>
+</main>
+<footer><div class="wrap">
+<p>Your four answers stay on this device. We only keep counts: how many people start, how many finish, how many say it fits, and how many go on to the app.</p>
+<p>This is for self-reflection. It isn’t a test, and only you can say what’s true for you.</p>
+<p>Inner Map isn’t a crisis service. If you might hurt yourself or you’re in danger, call or text 988 in the US, or your local emergency number.</p>
+<nav aria-label="Footer"><a href="/">Home</a><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/support">Support</a></nav>
+<p>© 2026 Innermap LLC</p>
+</div></footer>
+<script>
+(function(){
+"use strict";
+/* [answer 1, line above question 2, [[answer 2, words on the map, line above question 3, ending: this side, ending: the
+   middle, [[answer 3, short words for the map, line above question 4, three fears] x3]] x4]] x5 */
+const STORY=[["Someone I love goes quiet on me","They’ve gone quiet on you.",[["Ask if everything’s okay. Then ask again.","asks if everything’s okay","You’ve asked three times. They say they’re fine, and they’re still quiet.","asks if everything’s okay, and then asks again. If they’d just say yes and mean it, you could breathe.","So you wait an hour, and then you send them something funny. It isn’t the question, and it isn’t nothing.",[["Stop. You’re pushing them away.","","So you stop asking, and now there are two people being quiet.",["much","love","way"]],["Fine. I can be quiet too.","","So you go quiet right back, and wait to see if they notice.",["matter","love","alone"]],["This is how it starts. They’re going to leave.","They’re going to leave.","So you get a little colder, to be ready for it.",["alone","love","enough"]]]],["Go back over everything I said","goes back over every word","You’ve gone over it ten times, and you still don’t know what you did.","goes back over everything you said, looking for the thing you did wrong. If you could find it, you could fix it.","So you ask “are we okay?” in a very casual voice, and you watch their face while they answer.",[["You always ruin it.","","So you say less and less, to be safe.",["right","much","wrong"]],["That’s what you get for opening up.","","So you close back up, and from the outside it looks like nothing happened.",["much","love","alone"]],["Just leave it. They’ll get over it.","","So you act like you didn’t notice, and you notice everything.",["love","matter","much"]]]],["Do something extra nice for them","does something extra nice","You did it. They said thanks, and they’re still quiet.","does something nice for them, and then something else. If you can make them happy, the quiet will go away.","So you keep doing the nice things, and you’re a little quiet yourself while you do them.",[["Why do you even bother?","","So you stop trying, and you start keeping count.",["matter","enough","useful"]],["They’d never do this for you.","","So you pull back, and wait for them to come to you for once.",["matter","love","alone"]],["It’s never enough.","","So all the air goes out of you, and you just want to lie down.",["enough","useful","love"]]]],["Fill the quiet. Talk, joke, anything.","fills the quiet","You’ve tried every joke you have. They’re looking at their phone.","talks, jokes, asks what they want to eat. One smile, and you’d know you’re okay.","So you sit in the same room, on your own phone, close enough that they could say something if they wanted to.",[["You’re being annoying.","","So you go to the other room, and hope they come and find you.",["much","way","love"]],["They don’t even want you here.","","So you try to take up as little room as you can.",["love","way","matter"]],["You’re the only one trying.","","So you stop, and nobody says anything, and that feels like an answer.",["alone","matter","love"]]]]]],["Someone makes a small comment about something I did","It was one small comment.",[["Explain why I did it that way","explains why you did it","You’ve explained it twice. They nod, and you can tell it didn’t land.","explains. If they’d only see why you did it that way, they’d take it back.","So you say “no, it’s fine, good point,” and then you tell somebody else the whole story.",[["They already made up their mind about you.","They’ve made up their mind.","So you stop talking, and the talk goes on in your head all the way home.",["enough","wrong","matter"]],["Listen to yourself. You sound guilty.","You sound guilty.","So you stop in the middle and say “never mind.”",["wrong","right","enough"]],["Next time, don’t show anybody.","","So the next thing you make, you keep to yourself.",["enough","right","much"]]]],["Redo it until nobody could say anything","makes it perfect","It’s late. You’ve redone it three times, and all you can see is what’s still wrong with it.","fixes it, and then fixes the parts nobody mentioned. Nobody can say a word about perfect.","So you hand it in, and you say “it’s not really finished” before anyone can look.",[["It’s still not good.","","So you can’t finish it, and you can’t leave it alone.",["enough","right","wrong"]],["They’re going to see right through you.","They’ll see right through you.","So it feels like you’ve been getting away with something, and time’s almost up.",["enough","wrong","belong"]],["What’s the point? They’ll find something.","What’s the point?","So you walk away from it and don’t care, for about an hour.",["right","enough","matter"]]]],["Go over it again and again in my head","goes over it all night","It’s one in the morning. You’ve won the argument four times, and you don’t feel any better.","plays it back and works out what you should have said. If you could just get it right once, it would stop bothering you.","So you’re perfectly nice to them the next day, and you remember every word.",[["They’re right about you.","","So it isn’t one small comment anymore. It’s about all of you.",["enough","wrong","right"]],["It was nothing. Why are you like this?","Why are you like this?","So now you’re upset about the comment, and upset at yourself for being upset.",["wrong","much","enough"]],["Just keep away from them.","","So you decide you never liked them that much anyway.",["enough","wrong","alone"]]]],["Say “you’re right, I’m so sorry,” fast","says sorry, fast","You said sorry. They said it’s fine. You’re still thinking about it.","says sorry before they’ve finished talking. If you get there first, nobody has to be upset with you.","So you do it their way, and you’re a little short with everyone else for the rest of the day.",[["You let everybody walk all over you.","","So you get angry, mostly later, and mostly at yourself.",["matter","enough","wrong"]],["You did it again.","","So for a minute you feel about six years old.",["right","wrong","enough"]],["Next time, let somebody else do it.","","So the next time they ask who wants to, you look at your shoes.",["enough","right","fail"]]]]]],["Everybody needs me at the same time","Everybody needs you, all at once.",[["Say yes to all of it","says yes to everyone","It’s evening. Everybody got something, and you have nothing left.","says yes to all of it. You’ll find the time. You always do.","So you say “sure, no problem,” and you close the cabinet a little harder than you need to.",[["Nobody even asks how you are.","","So you feel alone in the middle of all of them.",["matter","useful","alone"]],["You did it all, and you did it badly.","You did it badly.","So none of what you got done counts.",["enough","right","down"]],["You can’t keep this up.","","So you catch yourself daydreaming about a hotel room with nobody in it.",["down","enough","useful"]]]],["Do it all myself. It’s faster.","does it all alone","It’s done. You did it alone, and they’re sitting on the couch.","does all of it alone, because asking takes longer. If you don’t need anybody, nobody can let you down.","So you ask for help, and then you do it over after they leave the room.",[["Nobody’s ever going to help you.","","So you stop expecting it, and that feels safer than asking.",["alone","matter","love"]],["It’s your own fault. You never let anybody.","It’s your own fault.","So now you’re tired, and you’re the one to blame for it.",["wrong","much","alone"]],["Let it all fall apart. See if they notice.","See if they notice.","So you leave one thing undone on purpose, and nobody says a word.",["matter","useful","alone"]]]],["Take care of whoever’s most upset","calms everyone down","They’ve calmed down. Now somebody else is upset, and it’s with you.","goes straight to whoever’s most upset. When they’re okay, you’re okay.","So you listen to everybody, and when they ask how you are, you say “tired” and smile.",[["You can’t make anybody happy.","","So you go numb for a while, and just nod.",["enough","down","right"]],["And who takes care of you?","","So you feel it in your throat, and you go do the dishes.",["alone","matter","useful"]],["Get me out of here.","","So you sit in the car for ten minutes before you go back in.",["down","much","enough"]]]],["Make a list, and get moving","makes a list","You’ve crossed off six things. Nine new ones came in.","makes a list and gets moving. For about an hour you feel like you could run a small country.","So you do the small easy ones, and you move the big one to tomorrow. Again.",[["You’ll never catch up.","","So you look at the list, and you can’t do one single thing on it.",["enough","down","fail"]],["Other people manage. What’s wrong with you?","Other people manage.","So you don’t tell anybody how hard it is.",["wrong","enough","alone"]],["None of this is even for you.","","So you get it all done, and you don’t feel a thing.",["matter","useful","alone"]]]]]],["I said I would, and then I didn’t","You said you would, and you didn’t.",[["Make a whole new plan","makes a whole new plan","It’s day four. You missed a day.","makes a whole new plan, and it’s a good one. Tonight you can already see yourself doing it.","So you keep the plan, you do about half of it, and you don’t mention it to anyone.",[["See? You always quit.","","So one missed day turns into a month.",["fail","enough","wrong"]],["Don’t start things you can’t finish.","","So you stop starting, and you tell people you’ve been busy.",["fail","down","enough"]],["That’s for other people. Not for you.","That’s for other people.","So you watch somebody else do it, and you say good for them.",["enough","wrong","belong"]]]],["Swear that tomorrow I start for real","swears it starts tomorrow","It’s tomorrow. You slept late.","swears that tomorrow you start for real. And tonight you believe it, all the way.","So you do a little of it, late, and you tell yourself it doesn’t count.",[["Who were you kidding?","","So by ten in the morning the whole day feels used up.",["enough","fail","wrong"]],["You’re just lazy.","","So you lie there calling yourself names, and none of them get you up.",["wrong","enough","fail"]],["Start Monday.","","So you feel better right away, and a little worse about feeling better.",["fail","enough","down"]]]],["Try to do all of it tonight","does it all tonight","It’s two in the morning, and you’re not even halfway.","decides to do all of it tonight. You’re on fire, and sleep can wait.","So you work in big bursts with long gaps in between, and you tell people that’s just how you work.",[["Great. Now tomorrow’s ruined too.","","So you lie there adding up how much sleep you could still get.",["right","fail","down"]],["Why can’t you do anything like a normal person?","Why can’t you be normal?","So you go from all of it to none of it.",["wrong","much","enough"]],["Forget it. Leave it.","","So you close everything, and it’s a month before you open it again.",["fail","enough","wrong"]]]],["Get tough with myself","gets tough with you","You’ve called yourself everything in the book. You still haven’t started.","gets tough with you. If somebody’s hard enough on you, maybe this time you’ll listen.","So you do the part somebody’s going to check, and you leave the rest.",[["Leave me alone.","","So you scroll. You know you’re scrolling, and you keep scrolling.",["enough","wrong","fail"]],["I can’t. I just can’t.","","So your whole body gets heavy, and the couch wins.",["fail","enough","wrong"]],["You’ve always been like this.","","So it stops being about one thing, and turns into who you are.",["wrong","fail","enough"]]]]]],["Walking into a room full of people","You’ve just walked in.",[["Find a job. Carry something, set something up.","finds a job to do","There’s nothing left to carry. Now you have to just stand there.","finds a job. Carrying, pouring, setting up. If you’re useful, nobody can ask what you’re doing there.","So you come, and you spend the evening in the kitchen.",[["They only like you for what you do.","","So you help one more time, and you leave early.",["useful","matter","belong"]],["Everybody here knows each other.","","So you stand near a conversation and laugh when they laugh.",["belong","alone","way"]],["You should’ve stayed home.","","So you start working out how soon you can go.",["belong","way","enough"]]]],["Be “on.” Funny, friendly, all of it.","turns it on","You’re back in the car. It’s quiet, and you’re worn out.","switches on. You’re funny, you’re warm, you remember everybody’s kids. For an hour you could talk to anyone.","So you go, you’re great, and nobody there could say how you’re really doing.",[["You talked too much.","","So you go back over every sentence, the whole way home.",["much","wrong","belong"]],["If they knew the real you, they wouldn’t like you.","If they knew the real you…","So being liked doesn’t help, because it wasn’t you they were liking.",["love","wrong","enough"]],["Never again.","","So the next time they invite you, you’re busy.",["enough","much","belong"]]]],["Watch their faces to see how I’m doing","watches every face","Somebody looked away while you were talking.","watches every face in the room. If you know what they’re thinking, you can fix it before it’s a problem.","So you ask everybody questions, and they never notice you didn’t say one thing about yourself.",[["They don’t like you.","","So you finish your sentence fast and let somebody else talk.",["belong","wrong","love"]],["You sound stupid.","","So you go quiet, and then you worry about how quiet you are.",["enough","wrong","belong"]],["Don’t say anything else.","","So you nod for the rest of the night.",["much","enough","belong"]]]],["Find the one person I know and stay close","stays close to one person","They went to say hello to someone, and they didn’t come back.","finds the one person you know and holds on. As long as they’re next to you, you’re fine.","So you stay, near the door, with your coat still on.",[["You’re spoiling their night.","","So you tell them to go have fun, and you about half mean it.",["way","much","matter"]],["Nobody here came to see you.","","So you take out your phone and look busy.",["matter","belong","alone"]],["Go, before anybody notices.","","So you leave without saying goodbye.",["belong","matter","way"]]]]]]];
+const FEARS={"enough":["That I’m not good enough","you’re not good enough","I’m not good enough"],"much":["That I’m too much","you’re too much","I’m too much"],"alone":["That I’m on my own","you’re on your own","I’m on my own"],"matter":["That I don’t matter","you don’t matter","I don’t matter"],"way":["That I’m in the way","you’re in the way","I’m in the way"],"love":["That I’m hard to love","you’re hard to love","I’m hard to love"],"wrong":["That something’s wrong with me","something’s wrong with you","something’s wrong with me"],"right":["That I can’t do anything right","you can’t do anything right","I can’t do anything right"],"down":["That I let everyone down","you let everyone down","I let everyone down"],"useful":["That I only count when I’m useful","you only count when you’re useful","I only count when I’m useful"],"belong":["That I don’t belong","you don’t belong","I don’t belong"],"fail":["That I’m a failure","you’re a failure","I’m a failure"],"unsure":["I’m not sure","","not sure yet"]};
+const APPLE="https://apps.apple.com/app/apple-store/id6766533934?pt=128834800&ct=quiz&mt=8";
+const GOOGLE="https://play.google.com/store/apps/details?id=com.srulischor.innermap&referrer=utm_source%3Dwebsite%26utm_campaign%3Dquiz";
+const COUNT="https://inner-map-production.up.railway.app/api/link-click";
+const $=i=>document.getElementById(i), ua=navigator.userAgent||"";
+const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), droid=/Android/i.test(ua);
+/* One count per step per visit, the same way as the site's short links: the step's name and the device type, no cookie,
+   nothing about the person, never an answer. Not counted off the live site, or with ?quiet for our own checks. */
+const counted=new Set();
+function count(name){
+  if(counted.has(name)||location.hostname!=="my-inner-map.com"||/[?&]quiet\b/.test(location.search))return;
+  counted.add(name);
+  try{const b=JSON.stringify({link:name,device:ios?"iphone":droid?"android":"other"});
+    if(!(navigator.sendBeacon&&navigator.sendBeacon(COUNT,new Blob([b],{type:"text/plain"}))))
+      fetch(COUNT,{method:"POST",mode:"no-cors",keepalive:true,credentials:"omit",headers:{"content-type":"text/plain"},body:b})}catch(e){}
+}
+let p=[],fit=null,depth=0;
+const list=k=>k===0?STORY:k===1?STORY[p[0]][2]:k===2?STORY[p[0]][2][p[1]][5]:STORY[p[0]][2][p[1]][5][p[2]][3].concat("unsure");
+const valid=a=>{if(!Array.isArray(a)||a.length>4)return false;const keep=p;let ok=true;p=[];for(const v of a){if(!Number.isInteger(v)||!list(p.length)[v]){ok=false;break}p.push(v)}p=keep;return ok};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(x,f,c)=>{const b=el("button",c,x);b.type="button";b.addEventListener("click",f);return b};
+const link=(x,u)=>{const a=el("a",null,x);a.href=u;a.addEventListener("click",()=>count("quiz-app"));return a};
+function pick(i){if(!p.length)count("quiz-start");p=p.concat(i);fit=null;depth++;try{history.pushState({p:p,d:depth},"")}catch(e){}draw(true)}
+function back(){if(depth>0){history.back()}else{p=p.slice(0,-1);fit=null;try{history.replaceState({p:p,d:0},"")}catch(e){}draw(true)}}
+function again(){p=[];fit=null;depth++;try{history.pushState({p:p,d:depth},"")}catch(e){}draw(true)}
+addEventListener("popstate",e=>{const t=e.state||{};p=valid(t.p)?t.p:[];depth=t.d||0;fit=null;draw(true)});
+function put(id,at,words,waiting){
+  const n=$(id),on=p.length>at,next=p.length===at;
+  n.classList.toggle("on",on);n.classList.toggle("next",next&&at<4);n.textContent=on?words:next?"?":waiting;
+}
+function sketch(){
+  const k=p.length,m=k>1?list(1)[p[1]]:null,v=k>2?list(2)[p[2]]:null,f=k>3?FEARS[list(3)[p[3]]]:null;
+  $("top").hidden=k>0;$("stage").classList.toggle("first",!k);
+  put("push",1,m&&m[1],"one side");put("pull",2,v&&"“"+(v[1]||v[0])+"”","the other side");put("wound",3,f&&f[2],"under\u00ADneath");
+  $("you").classList.toggle("on",k>3);$("l3").classList.toggle("on",k>2);$("l1").classList.toggle("on",k>3);$("l2").classList.toggle("on",k>3);
+  [].forEach.call($("dots").children,(d,i)=>d.classList.toggle("on",i<=Math.min(k,3)));
+  $("dots").setAttribute("aria-label",k>3?"All four answered":"Question "+(k+1)+" of 4");
+  $("map").setAttribute("aria-label",k>3?"Your sketch. One side of you "+m[1]+". The other side says "+v[0]+" Underneath: "+f[2]+". You are in the middle.":"A sketch that fills in as you answer");
+}
+function draw(move){
+  sketch();
+  const q=$("q"),k=p.length;q.replaceChildren();
+  if(k<4){
+    const s=k?STORY[p[0]]:null;
+    if(k===1)q.append(el("p","now",s[1]));
+    if(k===2)q.append(el("p","now",s[2][p[1]][2]));
+    if(k===3)q.append(el("p","now",list(2)[p[2]][2]));
+    const h=el("h2",null,["Which of these gets to you the most?","What do you do first?","Then another side of you talks. What does it say?","Underneath, that voice is scared of something. What?"][k]);
+    h.tabIndex=-1;q.append(h);
+    const o=el("div","opts");
+    list(k).forEach((x,i)=>o.append(btn(k<2?x[0]:k===2?"“"+x[0]+"”":FEARS[x][0],()=>pick(i))));
+    q.append(o);
+    if(k)q.append(btn("Back",back,"text"));
+    if(move)h.focus({preventScroll:true});
+  }else{
+    count("quiz-done");
+    const m=list(1)[p[1]],v=list(2)[p[2]],f=FEARS[list(3)[p[3]]],unsure=!f[1];
+    const t=el("div","told"),h=el("h2",null,"A first rough sketch");h.tabIndex=-1;t.append(h);
+    t.append(el("p",null,"Two sides of you are in this. The first one "+m[3]));
+    t.append(el("p",null,"The other one says “"+v[0]+"” It would rather hold you back than see you get hurt."));
+    t.append(el("p",null,"They sound like opposites. Here’s a guess: they’re both guarding the same sore spot, "+(unsure?"something old that you may not have words for yet.":"an old feeling that "+f[1]+".")));
+    t.append(el("p","key",(unsure?"One is trying to prove something about you isn’t true.":"One is trying to prove it isn’t true.")+" The other is trying to make sure you never have to find out."));
+    t.append(el("p",null,"And you’re in the middle, giving each of them a little. "+m[4]));
+    t.append(el("p",null,unsure?"It’s fine not to have the words. They often come while you’re talking.":"That sore spot can feel like a plain fact about you. It’s more like glasses you forgot you had on."));
+    q.append(t);
+    const h3=el("h2",null,"Does this sound like you?");h3.style.marginTop="24px";q.append(h3);
+    const r=el("div","fits"),a=el("div","app");
+    const say=()=>{a.replaceChildren();
+      a.append(el("p",null,["Four taps can only sketch it. In the app you talk, and your map is built from your own words.","Four taps can only sketch it. In the app you talk, your map is built from your own words, and you can change anything on it.","Fair enough. Four taps can only guess. In the app it starts from what you tell it."][fit==null?0:fit]));
+      if(fit===0||fit===1)a.append(el("p",null,"Your map has names for these two. The side that jumps in is the Fixer. The side that holds you back is the Skeptic."));
+      const g=el("div","go");
+      if(ios)g.append(link("Start my map",APPLE));else if(droid)g.append(link("Start my map",GOOGLE));
+      else g.append(link("Download for iPhone",APPLE),link("Get it for Android",GOOGLE));
+      a.append(g,el("p","small","Your first map is free. It takes about 15 minutes."))};
+    const b=["That’s me","Parts of it","Not really"].map((x,i)=>{const e=btn(x,()=>{fit=i;count(["quiz-fits","quiz-parts","quiz-not"][i]);b.forEach((z,j)=>z.setAttribute("aria-pressed",j===i));say()});e.setAttribute("aria-pressed","false");r.append(e);return e});
+    say();q.append(r,a,btn("Try another one",again,"text"));
+    if(move)h.focus({preventScroll:true});
+  }
+  if(move){scrollTo(0,0);q.classList.remove("in");void q.offsetWidth;q.classList.add("in")}
+}
+/* The home page's five answers come here as /quiz#1 to #5: the first question is then already answered. */
+const n=/^#([1-5])$/.exec(location.hash),st=history.state||{};
+count("quiz-open");
+if(n){p=[n[1]-1];count("quiz-start");try{history.replaceState({p:p,d:0},"",location.pathname+location.search)}catch(e){}}
+else if(valid(st.p)){p=st.p;depth=st.d||0}
+draw(false);
+})();
+</script>
+</body>
+</html>

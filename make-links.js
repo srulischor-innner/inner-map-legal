@@ -26,7 +26,7 @@ const CLICK_URL = "https://inner-map-production.up.railway.app/api/link-click";
 const LINKS = JSON.parse(fs.readFileSync(path.join(__dirname, "links.json"), "utf8"));
 const NAME_RE = /^[a-z0-9-]{1,20}$/;
 const SOURCE_RE = /^[a-z0-9_-]{1,30}$/;
-const RESERVED = new Set(["app", "android", "code", "demo", "about", "support", "m", "auth", "fonts", "index", "privacy-policy", "terms-of-service", "delete-account"]);
+const RESERVED = new Set(["app", "android", "code", "demo", "about", "support", "m", "auth", "fonts", "index", "privacy-policy", "terms-of-service", "delete-account", "quiz"]);
 
 const appleUrl = (l) => `https://apps.apple.com/app/apple-store/id${APPLE_ID}?pt=${APPLE_PROVIDER_TOKEN}&ct=${encodeURIComponent(l.name)}&mt=8`;
 const googleUrl = (l) => `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}&referrer=${encodeURIComponent(`utm_source=${l.source}&utm_campaign=${l.name}`)}`;
